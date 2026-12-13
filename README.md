@@ -23,12 +23,12 @@ Workers & Pages › Create › Pages › Connect to Git › `AlexJrD/tresia-site
 
 Chaque push sur `main` redéploie ; chaque branche a son aperçu.
 
-## Domaine (décision du 13/12/2026 : un seul domaine, `tresia.app`)
+## Domaine (décision du 13/12/2026)
 
 | Adresse | Rôle |
 |---|---|
 | `get.tresia.app` | ce site vitrine |
-| `tresia.app` | l'application |
+| domaine Cosmos du NAS (`tresia.zargal.ovh`) | l'application, accès privé ; `tresia.app` n'est pas exposé publiquement |
 
 Brancher le sous-domaine : Pages › projet › Custom domains › `get.tresia.app`, puis chez le registrar du domaine (OVH) un enregistrement `CNAME get → <projet>.pages.dev`. Pas besoin de déplacer les serveurs DNS chez Cloudflare pour un sous-domaine ; le certificat HTTPS est émis par Cloudflare une fois le CNAME vu.
 
