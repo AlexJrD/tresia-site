@@ -23,14 +23,15 @@ Workers & Pages › Create › Pages › Connect to Git › `AlexJrD/tresia-site
 
 Chaque push sur `main` redéploie ; chaque branche a son aperçu.
 
-## Domaine (décision du 13/12/2026)
+## Domaines (décision du 13/12/2026, option A)
 
-| Adresse | Rôle |
-|---|---|
-| `get.tresia.app` | ce site vitrine |
-| domaine Cosmos du NAS (`tresia.zargal.ovh`) | l'application, accès privé ; `tresia.app` n'est pas exposé publiquement |
+| Adresse | Rôle | DNS (zone OVH `tresia.app`) |
+|---|---|---|
+| `get.tresia.app` | ce site vitrine | `CNAME get → <projet>.pages.dev.` + Pages › Custom domains › `get.tresia.app` |
+| `demo.tresia.app` | la démo publique (Fly.io, app `tresia-demo`) | `CNAME demo → tresia-demo.fly.dev.` + `fly certs add demo.tresia.app -a tresia-demo` |
+| `tresia.app` | l'application, accès privé (Tailscale), remplace `tresia.zargal.ovh` | géré côté NAS (Cosmos) |
 
-Brancher le sous-domaine : Pages › projet › Custom domains › `get.tresia.app`, puis chez le registrar du domaine (OVH) un enregistrement `CNAME get → <projet>.pages.dev`. Pas besoin de déplacer les serveurs DNS chez Cloudflare pour un sous-domaine ; le certificat HTTPS est émis par Cloudflare une fois le CNAME vu.
+Pour un sous-domaine, pas besoin de déplacer les serveurs DNS chez Cloudflare : Cloudflare Pages et Fly.io émettent eux-mêmes le certificat HTTPS une fois le CNAME vu.
 
 ## Contenu
 
