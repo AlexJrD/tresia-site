@@ -1,6 +1,6 @@
 # tresia-site
 
-Site vitrine de Tresia : une page statique en Astro + Tailwind 4, charte de l'application (Manrope, charbon `#111318`, bleu `#2F54C9` réservé aux données). Tous les boutons mènent à la démo `https://tresia-demo.fly.dev`.
+Site vitrine de Tresia : une page statique en Astro + Tailwind 4, charte de l'application (Manrope, charbon `#111318`, bleu `#2F54C9` réservé aux données). Tous les boutons mènent à la démo `https://demo.tresia.app`.
 
 ## Développer
 
