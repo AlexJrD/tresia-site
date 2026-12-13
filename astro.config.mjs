@@ -2,6 +2,6 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://gettresia.app',
+  site: 'https://get.tresia.app',
   vite: { plugins: [tailwindcss()] },
 });

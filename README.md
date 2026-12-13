@@ -23,14 +23,14 @@ Workers & Pages › Create › Pages › Connect to Git › `AlexJrD/tresia-site
 
 Chaque push sur `main` redéploie ; chaque branche a son aperçu.
 
-## Domaines (décision du 13/12/2026)
+## Domaine (décision du 13/12/2026 : un seul domaine, `tresia.app`)
 
-| Domaine | Rôle |
+| Adresse | Rôle |
 |---|---|
-| `gettresia.app` | ce site vitrine (Custom domains › `gettresia.app`) |
+| `get.tresia.app` | ce site vitrine |
 | `tresia.app` | l'application |
 
-L'apex `gettresia.app` sur Pages demande que les serveurs DNS du domaine soient chez Cloudflare (zone ajoutée dans Cloudflare, NS changés chez le registrar) ; sinon, `www.gettresia.app` en CNAME vers `<projet>.pages.dev`.
+Brancher le sous-domaine : Pages › projet › Custom domains › `get.tresia.app`, puis chez le registrar du domaine (OVH) un enregistrement `CNAME get → <projet>.pages.dev`. Pas besoin de déplacer les serveurs DNS chez Cloudflare pour un sous-domaine ; le certificat HTTPS est émis par Cloudflare une fois le CNAME vu.
 
 ## Contenu
 
