@@ -21,7 +21,16 @@ Workers & Pages › Create › Pages › Connect to Git › `AlexJrD/tresia-site
 | Build output directory | `dist` |
 | Variable d'environnement | `NODE_VERSION` = `22` |
 
-Chaque push sur `main` redéploie ; chaque branche a son aperçu. Domaine : Custom domains › `tresia.app` (l'apex demande que les serveurs DNS du domaine soient chez Cloudflare ; sinon utiliser `www.tresia.app` en CNAME).
+Chaque push sur `main` redéploie ; chaque branche a son aperçu.
+
+## Domaines (décision du 13/12/2026)
+
+| Domaine | Rôle |
+|---|---|
+| `gettresia.app` | ce site vitrine (Custom domains › `gettresia.app`) |
+| `tresia.app` | l'application |
+
+L'apex `gettresia.app` sur Pages demande que les serveurs DNS du domaine soient chez Cloudflare (zone ajoutée dans Cloudflare, NS changés chez le registrar) ; sinon, `www.gettresia.app` en CNAME vers `<projet>.pages.dev`.
 
 ## Contenu
 
