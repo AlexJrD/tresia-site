@@ -1,0 +1,20 @@
+{
+  "name": "tresia-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

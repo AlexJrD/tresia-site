@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0F172A;
+  --color-muted: #5B6474;
+  --color-paper: #F5F6F8;
+  --color-line: #E5E7EB;
+  --color-action: #111318;
+  --color-brand: #2F54C9;
+  --color-good: #127A4A;
+  --color-spend: #E07B5F;
+  --radius-card: 14px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-feature-settings: "tnum" 1; }
+.veil { background: radial-gradient(1200px 500px at 70% -10%, #DCE3F5 0%, transparent 60%), #F5F6F8; }
