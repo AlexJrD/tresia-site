@@ -1,0 +1,65 @@
+---
+// Pages secondaires : pages légales (Markdown) et plan du site.
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { t, pages, pageUrl, home, anchor, settings, type Lang, type PageId } from '../lib/i18n';
+
+interface Props { lang: Lang; id: PageId; }
+const { lang, id } = Astro.props;
+const c = t(lang);
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const alternate = pageUrl(id, other);
+
+const labels: Record<PageId, { fr: string; en: string }> = {
+  legal: { fr: 'Mentions légales', en: 'Legal notice' },
+  privacy: { fr: 'Confidentialité', en: 'Privacy' },
+  sales: { fr: 'Conditions générales de vente', en: 'Terms of sale' },
+  terms: { fr: 'Conditions générales d’utilisation', en: 'Terms of use' },
+  cookies: { fr: 'Cookies', en: 'Cookies' },
+  sitemap: { fr: 'Plan du site', en: 'Sitemap' },
+};
+
+let title = labels[id][lang];
+let description = title;
+let updated = '';
+let Content: any = null;
+if (id !== 'sitemap') {
+  const entry = await getEntry('legal', `${lang}/${id}`);
+  if (!entry) throw new Error(`Page manquante : ${lang}/${id}`);
+  title = entry.data.title;
+  description = entry.data.description ?? title;
+  updated = entry.data.updated;
+  ({ Content } = await render(entry));
+}
+const tree = [
+  { label: c.common.home, href: home(lang), children: [
+    { label: c.nav.features, href: anchor('features', lang, false) },
+    { label: c.nav.steps, href: anchor('steps', lang, false) },
+    { label: c.nav.premium, href: anchor('premium', lang, false) },
+    { label: c.nav.faq, href: anchor('faq', lang, false) },
+  ] },
+  { label: c.nav.demo, href: settings.demoUrl },
+  { label: c.footer.legal, children: (Object.keys(pages) as PageId[]).filter((p) => p !== 'sitemap').map((p) => ({ label: labels[p][lang], href: pageUrl(p, lang) })) },
+  { label: lang === 'fr' ? 'English version' : 'Version française', href: home(other) },
+];
+---
+<Base lang={lang} title={`${title} · Tresia`} description={description} alternate={alternate}>
+  <article class="mx-auto max-w-3xl px-5 py-14 md:py-20">
+    <nav class="text-sm text-muted" aria-label="Fil d’Ariane"><a href={home(lang)} class="hover:text-ink">{c.common.home}</a> <span aria-hidden="true">/</span> {title}</nav>
+    <h1 class="mt-4 text-3xl font-extrabold tracking-tight md:text-5xl">{title}</h1>
+    {updated && <p class="mt-3 text-sm text-muted">{c.common.updated} : {updated}</p>}
+    {Content ? (
+      <div class="prose-legal mt-8"><Content /></div>
+    ) : (
+      <ul class="prose-legal mt-8">
+        {tree.map((n) => (
+          <li>
+            {n.href ? <a href={n.href}>{n.label}</a> : <strong>{n.label}</strong>}
+            {n.children && <ul>{n.children.map((ch) => <li><a href={ch.href}>{ch.label}</a></li>)}</ul>}
+          </li>
+        ))}
+        <li>{settings.contactEmail ? <a href={`mailto:${settings.contactEmail}?subject=Tresia`}>{c.footer.contact}</a> : c.footer.contactSoon}</li>
+      </ul>
+    )}
+  </article>
+</Base>

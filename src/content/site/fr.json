@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "title": "Tresia : votre budget, enfin clair",
+    "description": "Tresia réunit dépenses, budget et épargne dans une application gratuite, sans publicité et sans connexion bancaire. Vos données restent sur votre téléphone."
+  },
+  "preheader": {
+    "enabled": true,
+    "text": "Tresia arrive bientôt sur iPhone et Android.",
+    "linkLabel": "En savoir plus",
+    "linkHref": "#etapes"
+  },
+  "nav": {
+    "features": "Fonctionnalités",
+    "steps": "Comment ça marche",
+    "premium": "Premium",
+    "faq": "Questions",
+    "demo": "Essayer la démo",
+    "menu": "Menu"
+  },
+  "hero": {
+    "title": "Votre budget,",
+    "title2": "enfin clair.",
+    "subtitle": "Dépenses, budget et épargne au même endroit. Tresia vous montre où va votre argent et ce qu’il vous reste, sans tableur et sans donner accès à votre banque.",
+    "demoLink": "Essayer la démo en ligne"
+  },
+  "stores": {
+    "soon": "Bientôt sur",
+    "available": "Disponible sur",
+    "appStore": "l’App Store",
+    "playStore": "Google Play"
+  },
+  "pillars": [
+    { "icon": "bank-off", "t": "Aucune connexion bancaire", "d": "Tresia ne demande jamais vos identifiants bancaires." },
+    { "icon": "phone-lock", "t": "Vos données restent chez vous", "d": "Elles ne quittent pas votre téléphone, sauf si vous faites une sauvegarde." },
+    { "icon": "gift", "t": "Gratuit et sans publicité", "d": "L’essentiel est gratuit, sans pub ni revente de données." },
+    { "icon": "offline", "t": "Fonctionne hors ligne", "d": "Dans le métro ou à l’étranger, tout reste accessible." }
+  ],
+  "features": {
+    "kicker": "Fonctionnalités",
+    "title": "Tout ce que faisait votre tableur, en mieux.",
+    "items": [
+      { "icon": "bars", "t": "Synthèse en un coup d’œil", "d": "Taux d’épargne, revenus, dépenses et épargne réelle, comparés à l’année précédente." },
+      { "icon": "pie", "t": "Budget prévu contre réel", "d": "Un budget par catégorie, des alertes à 80 % et une projection jusqu’à la fin de l’année." },
+      { "icon": "check", "t": "Catégorisation automatique", "d": "Des règles simples classent vos opérations. Il ne reste qu’à vérifier les quelques cas douteux." },
+      { "icon": "trend", "t": "Analyses qui répondent", "d": "Par catégorie, groupe, étiquette, marchand ou mode de paiement, année après année." },
+      { "icon": "piggy", "t": "Épargne et projets", "d": "Vous voyez ce que vous mettez de côté chaque mois et ce qu’il reste à épargner pour vos projets." },
+      { "icon": "bell", "t": "Rien n’est oublié", "d": "Prélèvements à venir, cartes cadeaux qui expirent, rappels de sauvegarde : l’app vous prévient." }
+    ]
+  },
+  "steps": {
+    "kicker": "Comment ça marche",
+    "title": "Passez à l’action en 3 étapes simples",
+    "items": [
+      { "t": "Installez Tresia", "d": "Gratuit, sans compte à créer et sans carte bancaire. L’app est prête en quelques secondes." },
+      { "t": "Ajoutez vos dépenses", "d": "Le bouton + et le pavé numérique : une dépense est saisie en cinq secondes, la date du jour déjà remplie." },
+      { "t": "Pilotez votre budget", "d": "Fixez un budget par catégorie, suivez votre épargne et comparez chaque mois à l’année précédente." }
+    ]
+  },
+  "mobile": {
+    "kicker": "Sur téléphone",
+    "title": "Une dépense saisie en cinq secondes.",
+    "text": "Le bouton + au centre, le pavé numérique, la date du jour déjà remplie. Le reste attend que vous ayez le temps.",
+    "items": [
+      "Pensée pour iPhone et Android",
+      "Mode sombre et masquage des montants en un geste",
+      "Sauvegarde automatique vers vos fichiers, Google Drive ou OneDrive"
+    ],
+    "lightLabel": "Clair",
+    "darkLabel": "Sombre"
+  },
+  "lyse": {
+    "kicker": "Assistante · Premium",
+    "title": "Posez la question.",
+    "title2": "Lyse fait les comptes.",
+    "text": "« Où ai-je le plus dépensé ce mois-ci ? » Lyse lit vos chiffres et répond en une phrase, avec le détail si vous le voulez.",
+    "items": ["Plus gros postes du mois", "Écarts avec votre budget", "Bilan du mois, prêt à lire"]
+  },
+  "premium": {
+    "kicker": "Premium",
+    "title": "Votre patrimoine, vos crédits, vos relevés.",
+    "intro": "Quand vous voulez aller plus loin, Premium débloque les outils avancés, pensés pour les produits français.",
+    "items": [
+      "Import des relevés CSV et PDF des banques françaises, doublons ignorés",
+      "Placements et patrimoine net : PEA, PER, assurance vie, compte-titres…",
+      "Crédits et dettes, avec simulateur de remboursement anticipé",
+      "Analyses détaillées et 8 calculateurs (prêt immobilier, capacité d’emprunt…)",
+      "Lyse, l’assistante qui répond à vos questions sur vos chiffres"
+    ],
+    "badge": "Bientôt",
+    "priceLabel": "Paiement unique",
+    "priceSuffix": "une seule fois, sans abonnement",
+    "trial": "{days} jours offerts pour tout essayer",
+    "note": "Premium sera proposé après le lancement. L’application gratuite reste complète pour gérer son budget."
+  },
+  "compare": {
+    "kicker": "Gratuit ou Premium",
+    "title": "Ce qui est inclus",
+    "free": "Gratuit",
+    "premium": "Premium",
+    "trial": "{days} jours offerts, puis {price} une seule fois",
+    "rows": [
+      { "label": "Saisie des dépenses et revenus", "free": true, "premium": true },
+      { "label": "Budget par catégorie et alertes", "free": true, "premium": true },
+      { "label": "Synthèse et comparaison avec l’année précédente", "free": true, "premium": true },
+      { "label": "Catégorisation automatique par règles", "free": true, "premium": true },
+      { "label": "Sauvegarde et restauration", "free": true, "premium": true },
+      { "label": "Sans publicité, sans connexion bancaire", "free": true, "premium": true },
+      { "label": "Import des relevés CSV et PDF", "free": false, "premium": true },
+      { "label": "Placements et patrimoine net", "free": false, "premium": true },
+      { "label": "Crédits, dettes et remboursement anticipé", "free": false, "premium": true },
+      { "label": "Analyses détaillées et 8 calculateurs", "free": false, "premium": true },
+      { "label": "Lyse, l’assistante", "free": false, "premium": true }
+    ]
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "items": [
+      { "q": "Tresia se connecte-t-il à ma banque ?", "a": "Non, jamais. Tresia ne vous demande aucun identifiant bancaire. Vous saisissez vos opérations en quelques secondes ou, avec Premium, vous importez le relevé CSV exporté depuis votre banque." },
+      { "q": "Où sont stockées mes données ?", "a": "Sur votre téléphone, et nulle part ailleurs. Elles n’en sortent que si vous faites une sauvegarde, vers l’endroit que vous choisissez." },
+      { "q": "Et si je change ou perds mon téléphone ?", "a": "Comme vos données ne sont que sur votre téléphone, pensez à faire une sauvegarde régulière (Google Drive, e-mail ou dossier Documents). Sur le nouvel appareil, il suffit de restaurer ce fichier. Tresia vous rappelle de sauvegarder sur l’accueil." },
+      { "q": "Tresia est-il vraiment gratuit ?", "a": "Oui. L’application est gratuite et sans publicité. Premium, optionnel, ajoute des outils avancés contre un paiement unique, après {days} jours d’essai offerts." },
+      { "q": "Tresia fonctionne-t-il sans connexion internet ?", "a": "Oui. Toutes vos données sont sur l’appareil : vous pouvez consulter et saisir vos dépenses hors ligne." },
+      { "q": "Tresia remplace-t-il un conseiller financier ?", "a": "Non. Tresia vous aide à suivre et comprendre vos dépenses, mais ne fournit pas de conseil en investissement, fiscal ou juridique. Pour ces décisions, adressez-vous à un professionnel." },
+      { "q": "Qui est Lyse ?", "a": "L’assistante de Tresia, incluse dans Premium : posez-lui une question sur vos dépenses, elle répond à partir de vos chiffres." },
+      { "q": "La démo utilise-t-elle de vraies données ?", "a": "Non. La démo en ligne tourne sur un jeu de données entièrement fictif, partagé entre les visiteurs et remis à zéro chaque nuit." }
+    ]
+  },
+  "final": {
+    "title": "Reprenez la main sur votre budget.",
+    "text": "Gratuit, sans publicité, sans connexion bancaire. En attendant la sortie sur les stores, la démo en ligne est ouverte.",
+    "demo": "Ouvrir la démo"
+  },
+  "footer": {
+    "tagline": "Le budget personnel, clair et privé.",
+    "product": "Produit",
+    "about": "À propos",
+    "legal": "Informations légales",
+    "sitemap": "Plan du site",
+    "contact": "Contact",
+    "contactSoon": "Contact (adresse à venir)",
+    "manageCookies": "Gérer les cookies",
+    "rights": "Tous droits réservés."
+  },
+  "common": {
+    "backToTop": "Revenir en haut",
+    "close": "Fermer",
+    "language": "Langue",
+    "skip": "Aller au contenu",
+    "home": "Accueil",
+    "included": "Inclus",
+    "notIncluded": "Non inclus",
+    "updated": "Dernière mise à jour",
+    "toComplete": "À compléter"
+  }
+}

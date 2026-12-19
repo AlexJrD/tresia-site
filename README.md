@@ -1,42 +1,55 @@
 # tresia-site
 
-Site vitrine de Tresia : une page statique en Astro + Tailwind 4, charte de l'application (Manrope, charbon `#111318`, bleu `#2F54C9` réservé aux données). Tous les boutons mènent à la démo `https://demo.tresia.app`.
+Site vitrine de Tresia (get.tresia.app) : Astro 7 + Tailwind 4, statique, FR et EN. Charte de l'application (Manrope, charbon `#111318`, bleu `#2F54C9` réservé aux données).
 
 ## Développer
 
 ```bash
 npm ci
-npm run dev      # http://localhost:4321
+npm run dev      # http://localhost:4321  (FR)  et /en/ (EN)
 npm run build    # sortie dans dist/
 ```
 
+## Où modifier le contenu
+
+| Contenu | Fichier |
+|---|---|
+| Textes de l'accueil (pré-header, héros, 3 étapes, Premium, comparatif, FAQ, pied de page) | `src/content/site/fr.json`, `src/content/site/en.json` |
+| Réglages communs : e-mail de contact, liens App Store / Google Play, prix Premium, jours d'essai, URL de la démo | `src/content/settings.json` |
+| Pages légales (mentions, confidentialité, CGV, CGU, cookies) | `src/content/legal/fr/*.md`, `src/content/legal/en/*.md` |
+| Captures iPhone (393 × 798 pt, @2x, WebP) | `public/captures/iphone/{light,dark}-*.webp` |
+| Slugs des pages par langue | `src/lib/i18n.ts` (`pages`) |
+
+Les champs encore inconnus des pages légales sont surlignés en jaune (`<mark>[À compléter …]</mark>`).
+Tant que `appStoreUrl` / `playStoreUrl` sont vides, les boutons affichent « Bientôt sur… » et ne sont pas cliquables.
+Tant que `contactEmail` est vide, le pied de page affiche « Contact (adresse à venir) ».
+
+Les fichiers JSON et Markdown sont au format attendu par un CMS Git (Sveltia CMS / Decap CMS) : on pourra brancher une interface d'édition sans toucher au code des pages.
+
+## Services tiers (optionnels)
+
+Aucun script tiers n'est chargé tant que les variables ci-dessous ne sont pas définies dans Cloudflare Pages (Settings › Variables and secrets, environnement Production, puis redéployer).
+
+| Variable | Rôle |
+|---|---|
+| `PUBLIC_AXEPTIO_CLIENT_ID` | Identifiant du projet Axeptio : affiche le bandeau cookies et le lien « Gérer les cookies » en pied de page |
+| `PUBLIC_AXEPTIO_COOKIES_VERSION` | Nom de la configuration Axeptio (facultatif). Le site ajoute `-en` sur les pages anglaises : créer deux versions dans Axeptio, ex. `tresia` et `tresia-en` |
+| `PUBLIC_ACCESSIWAY_SRC` | Adresse du script AccessiWay reçu par e-mail à l'inscription du site |
+
+Si AccessiWay fournit un extrait de code plus complexe qu'une simple balise `<script src>`, le coller dans `src/components/ThirdParty.astro`.
+
 ## Mise en ligne (Cloudflare Pages)
 
-Workers & Pages › Create › Pages › Connect to Git › `AlexJrD/tresia-site`, puis :
+Projet `tresia-site` relié à ce dépôt : build `npm run build`, sortie `dist`, `NODE_VERSION=22`. Chaque push sur `main` redéploie ; chaque branche a son aperçu `*.tresia-site.pages.dev`.
 
-| Réglage | Valeur |
+## Domaines
+
+| Adresse | Rôle |
 |---|---|
-| Framework preset | Astro |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Variable d'environnement | `NODE_VERSION` = `22` |
+| `get.tresia.app` | ce site (Cloudflare Pages) |
+| `demo.tresia.app` | démo publique (Fly.io, app `tresia-demo`) |
+| `tresia.app` | l'application, accès privé (NAS, Tailscale) |
 
-Chaque push sur `main` redéploie ; chaque branche a son aperçu.
+## Captures
 
-## Domaines (décision du 13/12/2026, option A)
-
-| Adresse | Rôle | DNS (zone OVH `tresia.app`) |
-|---|---|---|
-| `get.tresia.app` | ce site vitrine | `CNAME get → <projet>.pages.dev.` + Pages › Custom domains › `get.tresia.app` |
-| `demo.tresia.app` | la démo publique (Fly.io, app `tresia-demo`) | `CNAME demo → tresia-demo.fly.dev.` + `fly certs add demo.tresia.app -a tresia-demo` |
-| `tresia.app` | l'application, accès privé (Tailscale), remplace `tresia.zargal.ovh` | géré côté NAS (Cosmos) |
-
-Pour un sous-domaine, pas besoin de déplacer les serveurs DNS chez Cloudflare : Cloudflare Pages et Fly.io émettent eux-mêmes le certificat HTTPS une fois le CNAME vu.
-
-## Contenu
-
-- `src/pages/index.astro` : la page (textes, fonctionnalités, FAQ).
-- `public/captures/` : captures de l'app sur données fictives de démo.
-- `public/_headers` : en-têtes de sécurité et de cache servis par Cloudflare.
-
-Les textes ne décrivent que ce que l'app fait déjà : pas de prix, pas de connexion bancaire, pas d'engagement d'hébergement tant que rien n'est décidé.
+Prises sur la démo locale (données fictives) avec Playwright, profil iPhone 15 (393 × 852 pt), barre d'état retirée (la maquette dessine la sienne), bandeau « Démo » masqué. La coque d'iPhone est dessinée en CSS (`src/components/Iphone.astro`) : aucune image Apple n'est utilisée.

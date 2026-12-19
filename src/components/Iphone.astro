@@ -1,0 +1,45 @@
+---
+// Maquette iPhone dessinée en CSS (pas d'image Apple) : coque, Dynamic Island, barre d'état, indicateur.
+// Les captures font 393 × 798 points (iPhone 15 moins la barre d'état de 54 points).
+interface Props { src: string; alt: string; dark?: boolean; class?: string; eager?: boolean; style?: string; }
+const { src, alt, dark = false, class: cls = '', eager = false, style = '' } = Astro.props;
+const bar = dark ? '#23262d' : '#ffffff';
+const ink = dark ? '#ffffff' : '#0F172A';
+---
+<figure class:list={['iphone', cls]} style={`--bar:${bar};--ink:${ink};${style}`}>
+  <span class="iphone-btn iphone-btn-a" aria-hidden="true"></span>
+  <span class="iphone-btn iphone-btn-b" aria-hidden="true"></span>
+  <span class="iphone-btn iphone-btn-c" aria-hidden="true"></span>
+  <span class="iphone-btn iphone-btn-p" aria-hidden="true"></span>
+  <div class="iphone-screen">
+    <div class="iphone-status" aria-hidden="true">
+      <span class="iphone-time">9:41</span>
+      <span class="iphone-island"></span>
+      <svg class="iphone-icons" viewBox="0 0 66 12" fill="currentColor">
+        <rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/>
+        <path d="M30 3.2a10 10 0 0 1 13 0l-1.4 1.5a8 8 0 0 0-10.2 0zM32.4 5.8a6.4 6.4 0 0 1 8.2 0l-1.5 1.5a4.2 4.2 0 0 0-5.2 0zM34.8 8.4a2.6 2.6 0 0 1 3.4 0L36.5 10z"/>
+        <rect x="45.5" y="0.5" width="17" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="47.2" y="2.2" width="13.6" height="7.6" rx="1.8"/><path d="M64 4v4a2 2 0 0 0 0-4z" opacity=".4"/>
+      </svg>
+    </div>
+    <img src={src} alt={alt} width="786" height="1596" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <span class="iphone-home" aria-hidden="true"></span>
+  </div>
+</figure>
+
+<style>
+  .iphone { position: relative; width: var(--w, 280px); aspect-ratio: 1 / 2.086; margin: 0; padding: calc(var(--w, 280px) * 0.035);
+    background: linear-gradient(145deg, #3a3d44, #16181c 40%, #2b2e34); border-radius: calc(var(--w, 280px) * 0.17);
+    box-shadow: 0 0 0 1px #0b0c0e, inset 0 0 0 1.5px #5a5e66, 0 40px 80px -30px rgba(15,23,42,.55), 0 18px 36px -18px rgba(15,23,42,.45); }
+  .iphone-screen { position: relative; height: 100%; overflow: hidden; border-radius: calc(var(--w, 280px) * 0.135); background: var(--bar); display: flex; flex-direction: column; }
+  .iphone-screen img { display: block; width: 100%; height: auto; }
+  .iphone-status { position: relative; height: calc(100% * 54 / 852); flex: none; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 9% 0 11%; color: var(--ink); background: var(--bar); font: 600 calc(var(--w, 280px) * 0.046)/1 -apple-system, "SF Pro Text", Inter, system-ui, sans-serif; letter-spacing: -0.01em; }
+  .iphone-island { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); width: 32%; height: 62%; background: #000; border-radius: 999px; }
+  .iphone-icons { width: 19%; height: auto; }
+  .iphone-home { position: absolute; left: 50%; bottom: 1.1%; transform: translateX(-50%); width: 35%; height: 0.6%; border-radius: 999px; background: var(--ink); opacity: .8; }
+  .iphone-btn { position: absolute; width: 3px; background: #2b2e34; border-radius: 2px; }
+  .iphone-btn-a { left: -2px; top: 17%; height: 4%; }
+  .iphone-btn-b { left: -2px; top: 24%; height: 7.5%; }
+  .iphone-btn-c { left: -2px; top: 33%; height: 7.5%; }
+  .iphone-btn-p { right: -2px; top: 27%; height: 11%; }
+</style>

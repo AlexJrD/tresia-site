@@ -1,0 +1,26 @@
+---
+// Services tiers chargés uniquement s'ils sont configurés (variables d'environnement Cloudflare Pages).
+//  - PUBLIC_AXEPTIO_CLIENT_ID : identifiant du projet Axeptio (bandeau cookies).
+//  - PUBLIC_AXEPTIO_COOKIES_VERSION : version de la configuration Axeptio (optionnel, ex. « tresia-fr »).
+//  - PUBLIC_ACCESSIWAY_SRC : adresse du script fourni par AccessiWay à l'inscription du site.
+// Sans ces variables, le site ne charge aucun script tiers et ne dépose aucun cookie.
+import type { Lang } from '../lib/i18n';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const axeptioId = import.meta.env.PUBLIC_AXEPTIO_CLIENT_ID;
+const axeptioVersion = import.meta.env.PUBLIC_AXEPTIO_COOKIES_VERSION
+  ? `${import.meta.env.PUBLIC_AXEPTIO_COOKIES_VERSION}${lang === 'en' ? '-en' : ''}`
+  : undefined;
+const accessiway = import.meta.env.PUBLIC_ACCESSIWAY_SRC;
+---
+{axeptioId && (
+  <script is:inline define:vars={{ axeptioId, axeptioVersion }}>
+    window.axeptioSettings = { clientId: axeptioId, cookiesVersion: axeptioVersion };
+    (function (d, s) {
+      var t = d.getElementsByTagName(s)[0], e = d.createElement(s);
+      e.async = true; e.src = 'https://static.axept.io/sdk.js';
+      t.parentNode.insertBefore(e, t);
+    })(document, 'script');
+  </script>
+)}
+{accessiway && <script is:inline src={accessiway} async></script>}

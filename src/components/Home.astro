@@ -1,0 +1,227 @@
+---
+import Icon from './Icon.astro';
+import Iphone from './Iphone.astro';
+import StoreBadges from './StoreBadges.astro';
+import { t, fill, settings, anchors, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const c = t(lang);
+const price = lang === 'en' ? settings.premiumPriceEn : settings.premiumPrice;
+const shot = (theme: 'light' | 'dark', page: string) => `/captures/iphone/${theme}-${page}.webp`;
+const alts = lang === 'fr'
+  ? { synthese: 'Synthèse de l’année sur iPhone', budget: 'Suivi du budget sur iPhone', depenses: 'Liste des transactions sur iPhone', saisie: 'Saisie d’une dépense sur iPhone', dark: 'Synthèse en mode sombre', desktop: 'Synthèse de l’année sur ordinateur', lyse: 'Lyse répond à une question sur les dépenses du mois', browser: 'Tresia sur ordinateur' }
+  : { synthese: 'Year overview on iPhone', budget: 'Budget tracking on iPhone', depenses: 'Transaction list on iPhone', saisie: 'Logging an expense on iPhone', dark: 'Overview in dark mode', desktop: 'Year overview on desktop', lyse: 'Lyse answers a question about this month’s spending', browser: 'Tresia on desktop' };
+---
+
+<!-- Héros -->
+<section class="veil overflow-hidden">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-14 pb-16 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:pb-24">
+    <div class="text-center lg:text-left">
+      <h1 class="text-4xl font-extrabold leading-[1.04] tracking-tight sm:text-5xl md:text-6xl">
+        {c.hero.title}<br />{c.hero.title2}
+      </h1>
+      <p class="mx-auto mt-6 max-w-xl text-lg text-muted lg:mx-0">{c.hero.subtitle}</p>
+      <StoreBadges lang={lang} class="mt-8 justify-center lg:justify-start" />
+      <a href={settings.demoUrl} class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink">{c.hero.demoLink} →</a>
+      <ul class="mt-9 grid grid-cols-2 gap-x-6 gap-y-3 text-left text-sm font-semibold sm:max-w-md mx-auto lg:mx-0">
+        {c.pillars.map((p) => (
+          <li class="flex items-center gap-2"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-good/10 text-good"><Icon name="tick" class="h-3.5 w-3.5" /></span>{p.t}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="relative mx-auto h-[540px] w-full max-w-[480px] sm:h-[600px]">
+      <div class="absolute left-0 top-16 hidden -rotate-6 sm:block"><Iphone src={shot('light', 'budget')} alt={alts.budget} style="--w:220px" /></div>
+      <div class="absolute right-0 top-16 hidden rotate-6 sm:block"><Iphone src={shot('light', 'depenses')} alt={alts.depenses} style="--w:220px" /></div>
+      <div class="absolute left-1/2 top-0 z-10 -translate-x-1/2"><Iphone src={shot('light', 'synthese')} alt={alts.synthese} eager style="--w:258px" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- Promesses -->
+<section class="border-y border-line bg-white">
+  <div class="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
+    {c.pillars.map((p) => (
+      <div>
+        <div class="flex h-11 w-11 items-center justify-center rounded-[12px] bg-paper text-ink"><Icon name={p.icon} class="h-6 w-6" /></div>
+        <p class="mt-4 text-lg font-bold">{p.t}</p>
+        <p class="mt-1 text-muted">{p.d}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- Fonctionnalités -->
+<section id={anchors.features[lang]} class="mx-auto max-w-6xl px-5 py-20">
+  <p class="text-sm font-semibold uppercase tracking-wider text-muted">{c.features.kicker}</p>
+  <h2 class="mt-2 max-w-2xl text-3xl font-extrabold tracking-tight md:text-4xl">{c.features.title}</h2>
+  <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {c.features.items.map((f) => (
+      <div class="rounded-[14px] border border-line bg-white p-6">
+        <div class="flex h-10 w-10 items-center justify-center rounded-[10px] bg-action text-white"><Icon name={f.icon} /></div>
+        <h3 class="mt-4 text-lg font-bold">{f.t}</h3>
+        <p class="mt-1.5 text-muted">{f.d}</p>
+      </div>
+    ))}
+  </div>
+  <div class="mt-12 overflow-hidden rounded-2xl border border-line bg-white shadow-[0_30px_80px_-30px_rgba(15,23,42,0.35)]">
+    <div class="flex items-center gap-1.5 border-b border-line bg-paper px-4 py-2.5" aria-hidden="true">
+      <span class="h-2.5 w-2.5 rounded-full bg-line"></span><span class="h-2.5 w-2.5 rounded-full bg-line"></span><span class="h-2.5 w-2.5 rounded-full bg-line"></span>
+    </div>
+    <img src="/captures/ordinateur-synthese.webp" alt={alts.desktop} width="1600" height="1000" loading="lazy" decoding="async" class="block w-full" />
+  </div>
+</section>
+
+<!-- 3 étapes -->
+<section id={anchors.steps[lang]} class="border-y border-line bg-white">
+  <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 md:grid-cols-[1.2fr_1fr]">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-wider text-muted">{c.steps.kicker}</p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">{c.steps.title}</h2>
+      <ol class="mt-10 space-y-8">
+        {c.steps.items.map((s, i) => (
+          <li class="flex gap-5">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-action text-lg font-extrabold text-white">{i + 1}</span>
+            <div>
+              <h3 class="text-xl font-bold">{s.t}</h3>
+              <p class="mt-1.5 text-muted">{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <StoreBadges lang={lang} class="mt-10" />
+    </div>
+    <div class="flex justify-center">
+      <Iphone src={shot('light', 'saisie')} alt={alts.saisie} class="[--w:240px] sm:[--w:270px]" />
+    </div>
+  </div>
+</section>
+
+<!-- Mobile : clair et sombre -->
+<section class="mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 md:grid-cols-2">
+  <div class="order-2 flex justify-center gap-4 sm:gap-6 md:order-1">
+    <div class="text-center">
+      <Iphone src={shot('light', 'revenus')} alt={lang==='fr'?'Revenus et épargne sur iPhone':'Income and savings on iPhone'} class="[--w:150px] sm:[--w:210px]" />
+      <p class="mt-4 text-sm font-semibold text-muted">{c.mobile.lightLabel}</p>
+    </div>
+    <div class="mt-12 text-center">
+      <Iphone src={shot('dark', 'synthese')} alt={alts.dark} dark class="[--w:150px] sm:[--w:210px]" />
+      <p class="mt-4 text-sm font-semibold text-muted">{c.mobile.darkLabel}</p>
+    </div>
+  </div>
+  <div class="order-1 md:order-2">
+    <p class="text-sm font-semibold uppercase tracking-wider text-muted">{c.mobile.kicker}</p>
+    <h2 class="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">{c.mobile.title}</h2>
+    <p class="mt-5 text-lg text-muted">{c.mobile.text}</p>
+    <ul class="mt-6 space-y-3">
+      {c.mobile.items.map((i) => <li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span>{i}</li>)}
+    </ul>
+  </div>
+</section>
+
+<!-- Lyse -->
+<section class="bg-action text-white">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 lg:grid-cols-[1fr_1.4fr]">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-wider text-white/60">{c.lyse.kicker}</p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">{c.lyse.title}<br />{c.lyse.title2}</h2>
+      <p class="mt-5 text-lg text-white/70">{c.lyse.text}</p>
+      <ul class="mt-6 space-y-2 text-white/80">
+        {c.lyse.items.map((i) => <li>• {i}</li>)}
+      </ul>
+    </div>
+    <div class="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
+      <img src="/captures/lyse.webp" alt={alts.lyse} width="1440" height="900" class="block w-full" loading="lazy" decoding="async" />
+    </div>
+  </div>
+</section>
+
+<!-- Premium -->
+<section id={anchors.premium[lang]} class="mx-auto max-w-6xl px-5 py-20">
+  <div class="grid items-start gap-10 lg:grid-cols-[1.3fr_1fr]">
+    <div>
+      <p class="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted">{c.premium.kicker}
+        <span class="rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-bold normal-case tracking-normal text-brand">{c.premium.badge}</span></p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">{c.premium.title}</h2>
+      <p class="mt-5 max-w-xl text-lg text-muted">{c.premium.intro}</p>
+      <ul class="mt-8 space-y-4">
+        {c.premium.items.map((i) => (
+          <li class="flex gap-3"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-action text-white"><Icon name="tick" class="h-3.5 w-3.5" /></span><span>{i}</span></li>
+        ))}
+      </ul>
+    </div>
+    <div class="rounded-[18px] border border-line bg-white p-8 shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)]">
+      <p class="text-sm font-semibold text-muted">{c.premium.priceLabel}</p>
+      <p class="mt-2 flex items-baseline gap-2"><span class="text-5xl font-extrabold tracking-tight">{price}</span></p>
+      <p class="mt-1 text-muted">{c.premium.priceSuffix}</p>
+      <p class="mt-6 flex items-center gap-2 rounded-[10px] bg-good/10 px-3 py-2.5 text-sm font-semibold text-good"><Icon name="gift" class="h-4 w-4" />{fill(c.premium.trial, lang)}</p>
+      <p class="mt-6 text-sm text-muted">{c.premium.note}</p>
+    </div>
+  </div>
+
+  <!-- Comparatif -->
+  <div class="mt-16">
+    <p class="text-sm font-semibold uppercase tracking-wider text-muted">{c.compare.kicker}</p>
+    <h3 class="mt-2 text-2xl font-extrabold tracking-tight md:text-3xl">{c.compare.title}</h3>
+    <div class="mt-8 overflow-x-auto rounded-[14px] border border-line bg-white">
+      <table class="w-full text-left">
+        <thead>
+          <tr class="border-b border-line">
+            <th class="px-3 py-4 text-sm font-semibold text-muted sm:px-5" scope="col"><span class="sr-only">{c.compare.kicker}</span></th>
+            <th class="w-20 px-2 py-4 text-center text-sm font-bold sm:w-32 sm:px-5 sm:text-base" scope="col">{c.compare.free}<span class="block text-xs font-medium text-muted">0 €</span></th>
+            <th class="w-24 bg-paper px-2 py-4 text-center text-sm font-bold sm:w-44 sm:px-5 sm:text-base" scope="col">{c.compare.premium}<span class="hidden text-xs font-medium text-muted sm:block">{fill(c.compare.trial, lang)}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {c.compare.rows.map((r) => (
+            <tr class="border-b border-line last:border-0">
+              <th class="px-3 py-3.5 text-sm font-medium sm:px-5 sm:text-[15px]" scope="row">{r.label}</th>
+              {[r.free, r.premium].map((v, i) => (
+                <td class:list={['px-2 py-3.5 text-center sm:px-5', i === 1 && 'bg-paper']}>
+                  {v
+                    ? <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-good/10 text-good" title={c.common.included}><Icon name="tick" class="h-3.5 w-3.5" /><span class="sr-only">{c.common.included}</span></span>
+                    : <span class="inline-flex h-6 w-6 items-center justify-center text-muted/60" title={c.common.notIncluded}><Icon name="cross" class="h-3.5 w-3.5" /><span class="sr-only">{c.common.notIncluded}</span></span>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id={anchors.faq[lang]} class="border-t border-line bg-white">
+  <div class="mx-auto max-w-3xl px-5 py-20">
+    <h2 class="text-3xl font-extrabold tracking-tight md:text-4xl">{c.faq.title}</h2>
+    <div class="mt-8 divide-y divide-line border-y border-line">
+      {c.faq.items.map((f) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+            {f.q}<span class="text-xl leading-none text-muted transition group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-muted">{fill(f.a, lang)}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Appel final -->
+<section class="veil">
+  <div class="mx-auto max-w-4xl px-5 py-20 text-center">
+    <h2 class="text-3xl font-extrabold tracking-tight md:text-5xl">{c.final.title}</h2>
+    <p class="mx-auto mt-4 max-w-lg text-lg text-muted">{c.final.text}</p>
+    <StoreBadges lang={lang} class="mt-8 justify-center" />
+    <a href={settings.demoUrl} class="mt-5 inline-block text-sm font-semibold underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink">{c.final.demo} →</a>
+  </div>
+</section>
+
+<!-- Données structurées : FAQ -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: c.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: fill(f.a, lang) } })),
+})} />
