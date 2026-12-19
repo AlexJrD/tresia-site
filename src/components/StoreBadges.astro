@@ -1,0 +1,32 @@
+---
+// Boutons « Bientôt sur l'App Store / Google Play ».
+// Volontairement génériques : les badges officiels Apple et Google ne peuvent servir qu'à pointer vers une
+// fiche publiée. Dès que les URL sont renseignées dans settings.json, les boutons deviennent des liens.
+import Icon from './Icon.astro';
+import { t, settings, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; dark?: boolean; class?: string; }
+const { lang, dark = false, class: cls = '' } = Astro.props;
+const s = t(lang).stores;
+const items = [
+  { icon: 'phone', label: s.appStore, url: settings.appStoreUrl },
+  { icon: 'play', label: s.playStore, url: settings.playStoreUrl },
+];
+const base = dark
+  ? 'border-white/25 bg-white text-ink'
+  : 'border-action bg-action text-white';
+---
+<div class:list={['flex flex-wrap items-center gap-3', cls]}>
+  {items.map((i) => {
+    const Tag = i.url ? 'a' : 'span';
+    return (
+      <Tag href={i.url || undefined} class:list={['inline-flex h-[52px] min-w-[172px] items-center gap-3 rounded-[12px] border px-4', base, i.url ? 'hover:opacity-90' : 'cursor-default']}
+        aria-disabled={i.url ? undefined : 'true'}>
+        <Icon name={i.icon} class="h-6 w-6 shrink-0" />
+        <span class="flex flex-col leading-tight text-left">
+          <span class="text-[11px] font-medium opacity-75">{i.url ? s.available : s.soon}</span>
+          <span class="text-[17px] font-bold tracking-tight">{i.label}</span>
+        </span>
+      </Tag>
+    );
+  })}
+</div>

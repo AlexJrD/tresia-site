@@ -1,0 +1,174 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import ThirdParty from '../components/ThirdParty.astro';
+import { t, settings, home, pageUrl, anchor, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Chemin de la même page dans l'autre langue. */
+  alternate: string;
+  onHome?: boolean;
+}
+const { lang, title, description, alternate, onHome = false } = Astro.props;
+const c = t(lang);
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const site = Astro.site ?? new URL('https://get.tresia.app');
+const canonical = new URL(Astro.url.pathname, site).href;
+const altUrl = new URL(alternate, site).href;
+const frUrl = lang === 'fr' ? canonical : altUrl;
+const enUrl = lang === 'en' ? canonical : altUrl;
+const nav = [
+  { href: anchor('features', lang, onHome), label: c.nav.features },
+  { href: anchor('steps', lang, onHome), label: c.nav.steps },
+  { href: anchor('premium', lang, onHome), label: c.nav.premium },
+  { href: anchor('faq', lang, onHome), label: c.nav.faq },
+];
+const pre = c.preheader;
+const preHref = pre.linkHref.startsWith('#') && !onHome ? home(lang) + pre.linkHref : pre.linkHref;
+const preKey = 'tresia_preheader_' + encodeURIComponent(pre.text).slice(0, 40);
+const year = new Date().getFullYear();
+const axeptio = Boolean(import.meta.env.PUBLIC_AXEPTIO_CLIENT_ID);
+const mail = settings.contactEmail;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="fr" href={frUrl} />
+  <link rel="alternate" hreflang="en" href={enUrl} />
+  <link rel="alternate" hreflang="x-default" href={frUrl} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
+  <meta property="og:image" content={new URL('/captures/ordinateur-synthese.webp', site).href} />
+  <meta name="theme-color" content="#111318" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  {pre.enabled && (
+    <script is:inline define:vars={{ preKey }}>
+      try { if (localStorage.getItem(preKey)) document.documentElement.classList.add('no-preheader'); } catch (e) {}
+    </script>
+  )}
+</head>
+<body class="font-sans text-ink bg-paper antialiased">
+  <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2">{c.common.skip}</a>
+
+  {pre.enabled && (
+    <div id="preheader" class="preheader bg-action text-white">
+      <div class="mx-auto flex max-w-6xl items-center justify-center gap-3 px-10 py-2 text-center text-[13px] font-medium relative">
+        <Icon name="sparkle" class="h-4 w-4 shrink-0 text-white/70" />
+        <p>{pre.text} {pre.linkLabel && <a href={preHref} class="underline underline-offset-2 hover:text-white/80">{pre.linkLabel}</a>}</p>
+        <button type="button" id="preheader-close" class="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-white/70 hover:text-white" aria-label={c.common.close}>
+          <Icon name="cross" class="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  )}
+
+  <header class="sticky top-0 z-30 border-b border-line/70 bg-white/85 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+      <a href={home(lang)} class="flex items-center gap-2.5" aria-label="Tresia">
+        <Logo size={30} />
+        <span class="text-xl font-extrabold tracking-tight">tresia</span>
+      </a>
+      <nav class="hidden items-center gap-7 text-sm font-medium text-muted lg:flex" aria-label="Navigation">
+        {nav.map((n) => <a href={n.href} class="hover:text-ink">{n.label}</a>)}
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href={alternate} hreflang={other} lang={other} class="inline-flex h-9 items-center gap-1.5 rounded-[10px] px-2.5 text-sm font-semibold text-muted hover:bg-paper hover:text-ink" aria-label={`${c.common.language} : ${other.toUpperCase()}`}>
+          <Icon name="globe" class="h-4 w-4" />{other.toUpperCase()}
+        </a>
+        <a href={settings.demoUrl} class="hidden rounded-[10px] bg-action px-4 py-2 text-sm font-semibold text-white hover:bg-black sm:inline-block">{c.nav.demo}</a>
+        <details class="mobile-menu relative lg:hidden">
+          <summary class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-[10px] hover:bg-paper" aria-label={c.nav.menu}>
+            <Icon name="menu" class="h-5 w-5" />
+          </summary>
+          <div class="absolute right-0 top-11 w-60 rounded-[14px] border border-line bg-white p-2 shadow-xl">
+            {nav.map((n) => <a href={n.href} class="block rounded-lg px-3 py-2.5 font-medium hover:bg-paper">{n.label}</a>)}
+            <a href={settings.demoUrl} class="mt-1 block rounded-lg bg-action px-3 py-2.5 text-center font-semibold text-white">{c.nav.demo}</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <slot />
+  </main>
+
+  <footer class="border-t border-line bg-white">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div>
+        <a href={home(lang)} class="flex items-center gap-2"><Logo size={26} /><span class="text-lg font-extrabold">tresia</span></a>
+        <p class="mt-3 max-w-xs text-sm text-muted">{c.footer.tagline}</p>
+      </div>
+      <div>
+        <p class="text-sm font-bold">{c.footer.product}</p>
+        <ul class="mt-3 space-y-2 text-sm text-muted">
+          {nav.map((n) => <li><a href={n.href} class="hover:text-ink">{n.label}</a></li>)}
+          <li><a href={settings.demoUrl} class="hover:text-ink">{c.nav.demo}</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-sm font-bold">{c.footer.about}</p>
+        <ul class="mt-3 space-y-2 text-sm text-muted">
+          <li><a href={pageUrl('sitemap', lang)} class="hover:text-ink">{c.footer.sitemap}</a></li>
+          <li>{mail
+            ? <a href={`mailto:${mail}?subject=Tresia`} class="inline-flex items-center gap-1.5 hover:text-ink"><Icon name="mail" class="h-4 w-4" />{c.footer.contact}</a>
+            : <span>{c.footer.contactSoon}</span>}</li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-sm font-bold">{c.footer.legal}</p>
+        <ul class="mt-3 space-y-2 text-sm text-muted">
+          <li><a href={pageUrl('legal', lang)} class="hover:text-ink">{lang === 'fr' ? 'Mentions légales' : 'Legal notice'}</a></li>
+          <li><a href={pageUrl('privacy', lang)} class="hover:text-ink">{lang === 'fr' ? 'Confidentialité' : 'Privacy'}</a></li>
+          <li><a href={pageUrl('sales', lang)} class="hover:text-ink">{lang === 'fr' ? 'CGV' : 'Terms of sale'}</a></li>
+          <li><a href={pageUrl('terms', lang)} class="hover:text-ink">{lang === 'fr' ? 'CGU' : 'Terms of use'}</a></li>
+          <li><a href={pageUrl('cookies', lang)} class="hover:text-ink">Cookies</a></li>
+          {axeptio && <li><button type="button" class="hover:text-ink" onclick="window.openAxeptioCookies && window.openAxeptioCookies()">{c.footer.manageCookies}</button></li>}
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-line">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-6 text-xs text-muted sm:flex-row">
+        <p>© {year} Tresia. {c.footer.rights}</p>
+        <p class="flex gap-3"><a href={lang === 'fr' ? Astro.url.pathname : alternate} lang="fr" class:list={[lang === 'fr' && 'font-bold text-ink']}>Français</a><a href={lang === 'en' ? Astro.url.pathname : alternate} lang="en" class:list={[lang === 'en' && 'font-bold text-ink']}>English</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="to-top" class="to-top fixed bottom-5 right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-action text-white shadow-lg md:hidden" aria-label={c.common.backToTop}>
+    <Icon name="up" class="h-5 w-5" />
+  </button>
+
+  <ThirdParty lang={lang} />
+
+  <script is:inline define:vars={{ preKey }}>
+    (function () {
+      var close = document.getElementById('preheader-close');
+      if (close) close.addEventListener('click', function () {
+        document.documentElement.classList.add('no-preheader');
+        try { localStorage.setItem(preKey, '1'); } catch (e) {}
+      });
+      var top = document.getElementById('to-top');
+      var onScroll = function () { top.classList.toggle('is-visible', window.scrollY > 600); };
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      document.querySelectorAll('.mobile-menu a').forEach(function (a) {
+        a.addEventListener('click', function () { a.closest('details').removeAttribute('open'); });
+      });
+    })();
+  </script>
+</body>
+</html>

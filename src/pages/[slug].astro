@@ -1,0 +1,9 @@
+---
+import Secondary from '../components/Secondary.astro';
+import { pages, type PageId } from '../lib/i18n';
+export function getStaticPaths() {
+  return (Object.keys(pages) as PageId[]).map((id) => ({ params: { slug: pages[id].fr }, props: { id } }));
+}
+const { id } = Astro.props;
+---
+<Secondary lang="fr" id={id} />
