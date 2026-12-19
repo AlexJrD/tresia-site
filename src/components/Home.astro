@@ -7,7 +7,6 @@ import { t, fill, settings, anchors, type Lang } from '../lib/i18n';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const c = t(lang);
-const price = lang === 'en' ? settings.premiumPriceEn : settings.premiumPrice;
 const shot = (theme: 'light' | 'dark', page: string) => `/captures/iphone/${theme}-${page}.webp`;
 const alts = lang === 'fr'
   ? { synthese: 'Synthèse de l’année sur iPhone', budget: 'Suivi du budget sur iPhone', depenses: 'Liste des transactions sur iPhone', saisie: 'Saisie d’une dépense sur iPhone', dark: 'Synthèse en mode sombre', desktop: 'Synthèse de l’année sur ordinateur', lyse: 'Lyse répond à une question sur les dépenses du mois', browser: 'Tresia sur ordinateur' }
@@ -130,6 +129,7 @@ const alts = lang === 'fr'
       <ul class="mt-6 space-y-2 text-white/80">
         {c.lyse.items.map((i) => <li>• {i}</li>)}
       </ul>
+      <p class="mt-6 text-sm text-white/60">{c.lyse.note}</p>
     </div>
     <div class="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
       <img src="/captures/lyse.webp" alt={alts.lyse} width="1440" height="900" class="block w-full" loading="lazy" decoding="async" />
@@ -153,7 +153,7 @@ const alts = lang === 'fr'
     </div>
     <div class="rounded-[18px] border border-line bg-white p-8 shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)]">
       <p class="text-sm font-semibold text-muted">{c.premium.priceLabel}</p>
-      <p class="mt-2 flex items-baseline gap-2"><span class="text-5xl font-extrabold tracking-tight">{price}</span></p>
+      <p class="mt-2 text-4xl font-extrabold tracking-tight">{c.premium.price}</p>
       <p class="mt-1 text-muted">{c.premium.priceSuffix}</p>
       <p class="mt-6 flex items-center gap-2 rounded-[10px] bg-good/10 px-3 py-2.5 text-sm font-semibold text-good"><Icon name="gift" class="h-4 w-4" />{fill(c.premium.trial, lang)}</p>
       <p class="mt-6 text-sm text-muted">{c.premium.note}</p>
@@ -189,6 +189,7 @@ const alts = lang === 'fr'
         </tbody>
       </table>
     </div>
+    <p class="mt-4 text-sm text-muted">{c.compare.lyseNote}</p>
   </div>
 </section>
 
@@ -215,7 +216,6 @@ const alts = lang === 'fr'
     <h2 class="text-3xl font-extrabold tracking-tight md:text-5xl">{c.final.title}</h2>
     <p class="mx-auto mt-4 max-w-lg text-lg text-muted">{c.final.text}</p>
     <StoreBadges lang={lang} class="mt-8 justify-center" />
-    <a href={settings.demoUrl} class="mt-5 inline-block text-sm font-semibold underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink">{c.final.demo} →</a>
   </div>
 </section>
 

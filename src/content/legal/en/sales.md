@@ -1,42 +1,46 @@
 ---
 title: Terms of sale
-description: Terms for the Tresia Premium offer.
+description: Terms for the Tresia Premium and Lyse subscriptions.
 updated: "19 December 2026"
 ---
 
-<mark>Draft: Premium is not on sale yet. These terms will apply once it opens and must be reviewed beforehand.</mark>
+<mark>Draft: the subscriptions are not on sale yet and their prices are not set. These terms will apply once they open and must be reviewed beforehand.</mark>
 
 ## 1. Purpose
 
-These terms govern the purchase of **Tresia Premium** in the Tresia app, sold by <mark>[To complete: name or company name, address, SIREN]</mark> (“the publisher”).
+These terms govern subscriptions to **Tresia Premium** and **Lyse** in the Tresia app, sold by Alexandre Jourdan, <mark>[To complete: status, address, SIREN]</mark> (“the publisher”). The app, statement import included, stays free without a subscription.
 
-## 2. Offer and price
+## 2. Offers
 
-- **Premium** unlocks the advanced features described on [get.tresia.app](/en/#premium): statement import, net worth, loans, detailed analyses and calculators, the Lyse assistant.
-- **Price**: €9.99 including VAT, paid **once**. This is not a subscription: there are no recurring charges.
-- **Trial**: 14 days free to try everything before buying. Without a purchase at the end of the trial, the app returns to the free version, with no data loss.
-- The publisher may change the price at any time; the applicable price is the one shown in the store at the time of purchase.
+- **Premium** unlocks the advanced tools described on [get.tresia.app](/en/#premium): wealth and investments, loans and early repayment simulator, detailed analyses and calculators.
+- **Lyse** gives access to the assistant, with a number of questions per month stated in the offer.
+- **Prices**: shown in the app and in the store before any subscription. <mark>[To complete at launch: monthly and yearly prices]</mark>
+- **Trial**: 14 days free for Premium. If you do not cancel before the trial ends, the subscription starts and is billed by the store. If cancelled during the trial, nothing is charged and the app returns to the free version, with no data loss.
 
-## 3. Order and payment
+## 3. Subscription, payment and renewal
 
-Purchases are made in the app through the **App Store** (Apple) or **Google Play** (Google). Payment is processed by these stores under their own terms; the publisher never receives your card details. Premium is tied to the Apple or Google account used for the purchase and can be restored on a new device of the same platform.
+You subscribe in the app through the **App Store** (Apple) or **Google Play** (Google), which collect payment under their own terms; the publisher never receives your card details. The subscription **renews automatically** at each term (month or year) until cancelled.
 
-## 4. Right of withdrawal
+## 4. Cancellation
 
-Premium is digital content supplied immediately. By starting the purchase, you request immediate performance and acknowledge that you lose your right of withdrawal (article L221-28, 13° of the French Consumer Code). Refund requests follow the store’s policy: Apple (reportaproblem.apple.com) or Google Play.
+Cancel at any time from your Apple or Google account’s subscription settings. Cancellation takes effect at the end of the current, already paid period; no pro-rata refund is due unless the store decides otherwise.
 
-## 5. Warranties
+## 5. Right of withdrawal
 
-You benefit from the statutory conformity guarantee for digital content (articles L224-25-12 et seq. of the French Consumer Code). In case of a defect, contact <mark>[To complete: email]</mark>.
+The subscription gives immediate access to digital content and services. By subscribing, you request immediate performance and acknowledge that you lose your right of withdrawal (article L221-28 of the French Consumer Code). Refund requests follow the store’s policy: Apple (reportaproblem.apple.com) or Google Play.
 
-## 6. Duration
+## 6. Warranties
 
-Premium remains yours as long as the app is offered in the store and compatible with your device. <mark>[To complete: any update commitment you choose to make]</mark>
+You benefit from the statutory conformity guarantee for digital content and services (articles L224-25-12 et seq. of the French Consumer Code). In case of a defect, contact [contact@tresia.app](mailto:contact@tresia.app).
 
-## 7. Complaints and mediation
+## 7. Price changes
 
-Write to <mark>[To complete: email]</mark>. Failing agreement, you may use the consumer mediator free of charge: <mark>[To complete: name and website of the mediator the publisher has joined]</mark>.
+The publisher may change prices. Any increase is announced in advance by the store, which asks for your consent or lets you cancel before it applies.
 
-## 8. Governing law
+## 8. Complaints and mediation
+
+Write to [contact@tresia.app](mailto:contact@tresia.app). Failing agreement, you may use the consumer mediator free of charge: <mark>[To complete: name, address and website of the mediator the publisher has joined]</mark>.
+
+## 9. Governing law
 
 French law, subject to the mandatory consumer protection rules of your country of residence.

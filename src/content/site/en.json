@@ -30,30 +30,79 @@
     "playStore": "Google Play"
   },
   "pillars": [
-    { "icon": "bank-off", "t": "No bank connection", "d": "Tresia never asks for your banking credentials." },
-    { "icon": "phone-lock", "t": "Your data stays with you", "d": "It never leaves your phone, unless you make a backup." },
-    { "icon": "gift", "t": "Free and ad-free", "d": "The essentials are free, with no ads and no data resale." },
-    { "icon": "offline", "t": "Works offline", "d": "On the subway or abroad, everything stays available." }
+    {
+      "icon": "bank-off",
+      "t": "No bank connection",
+      "d": "Tresia never asks for your banking credentials."
+    },
+    {
+      "icon": "phone-lock",
+      "t": "Your data stays with you",
+      "d": "It never leaves your phone, except for a backup or a question to Lyse, with your consent."
+    },
+    {
+      "icon": "gift",
+      "t": "Free and ad-free",
+      "d": "The essentials are free, with no ads and no data resale."
+    },
+    {
+      "icon": "offline",
+      "t": "Works offline",
+      "d": "On the subway or abroad, everything stays available."
+    }
   ],
   "features": {
     "kicker": "Features",
     "title": "Everything your spreadsheet did, only better.",
     "items": [
-      { "icon": "bars", "t": "Overview at a glance", "d": "Savings rate, income, spending and actual savings, compared with last year." },
-      { "icon": "pie", "t": "Planned vs actual budget", "d": "A budget per category, alerts at 80% and a projection to the end of the year." },
-      { "icon": "check", "t": "Automatic categorisation", "d": "Simple rules sort your transactions. You only check the few doubtful ones." },
-      { "icon": "trend", "t": "Analyses that answer", "d": "By category, group, tag, merchant or payment method, year after year." },
-      { "icon": "piggy", "t": "Savings and goals", "d": "See what you put aside each month and what is left to save for your projects." },
-      { "icon": "bell", "t": "Nothing slips through", "d": "Upcoming direct debits, expiring gift cards, backup reminders: the app tells you." }
+      {
+        "icon": "bars",
+        "t": "Overview at a glance",
+        "d": "Savings rate, income, spending and actual savings, compared with last year."
+      },
+      {
+        "icon": "pie",
+        "t": "Planned vs actual budget",
+        "d": "A budget per category, alerts at 80% and a projection to the end of the year."
+      },
+      {
+        "icon": "check",
+        "t": "Import and categorisation",
+        "d": "Import your CSV or PDF statements, duplicates skipped: simple rules sort the transactions, you only check the doubtful ones."
+      },
+      {
+        "icon": "trend",
+        "t": "Analyses that answer",
+        "d": "By category, group, tag, merchant or payment method, year after year."
+      },
+      {
+        "icon": "piggy",
+        "t": "Savings and goals",
+        "d": "See what you put aside each month and what is left to save for your projects."
+      },
+      {
+        "icon": "bell",
+        "t": "Nothing slips through",
+        "d": "Upcoming direct debits, expiring gift cards, backup reminders: the app tells you."
+      }
     ]
   },
   "steps": {
     "kicker": "How it works",
     "title": "Take action in 3 simple steps",
     "items": [
-      { "t": "Install Tresia", "d": "Free, no account to create and no credit card. The app is ready in seconds." },
-      { "t": "Add your expenses", "d": "The + button and the keypad: an expense takes five seconds, with today’s date already filled in." },
-      { "t": "Steer your budget", "d": "Set a budget per category, track your savings and compare each month with last year." }
+      {
+        "t": "Install Tresia",
+        "d": "Free, no account to create and no credit card. The app is ready in seconds."
+      },
+      {
+        "t": "Add your transactions",
+        "d": "Import your bank’s CSV or PDF statement, or log an expense in five seconds with the + button."
+      },
+      {
+        "t": "Steer your budget",
+        "d": "Set a budget per category, track your savings and compare each month with last year."
+      }
     ]
   },
   "mobile": {
@@ -69,66 +118,133 @@
     "darkLabel": "Dark"
   },
   "lyse": {
-    "kicker": "Assistant · Premium",
+    "kicker": "Assistant · separate subscription",
     "title": "Ask the question.",
     "title2": "Lyse does the maths.",
     "text": "“Where did I spend the most this month?” Lyse reads your figures and answers in one sentence, with the details if you want them.",
-    "items": ["Biggest spending items of the month", "Gaps against your budget", "Monthly summary, ready to read"]
+    "items": [
+      "Biggest spending items of the month",
+      "Gaps against your budget",
+      "Monthly summary, ready to read"
+    ],
+    "note": "Lyse will be offered as an option, with its own subscription. She only reads your figures with your consent."
   },
   "premium": {
     "kicker": "Premium",
     "title": "Your wealth, your loans, your statements.",
     "intro": "When you want to go further, Premium unlocks advanced tools designed for French financial products.",
     "items": [
-      "Import CSV and PDF statements from French banks, duplicates skipped",
       "Investments and net worth: PEA, PER, life insurance, securities account…",
       "Loans and debts, with an early repayment simulator",
-      "Detailed analyses and 8 calculators (mortgage, borrowing capacity…)",
-      "Lyse, the assistant that answers questions about your figures"
+      "Detailed analyses and 8 calculators (mortgage, borrowing capacity…)"
     ],
     "badge": "Coming soon",
-    "priceLabel": "One-time payment",
-    "priceSuffix": "once, no subscription",
+    "priceLabel": "Subscription",
+    "priceSuffix": "No commitment, cancel anytime from your app store.",
     "trial": "{days} days free to try everything",
-    "note": "Premium will be offered after launch. The free app stays complete for managing your budget."
+    "note": "Premium will be offered after launch. The free app stays complete for managing your budget, statement import included.",
+    "price": "Price to be announced"
   },
   "compare": {
     "kicker": "Free or Premium",
     "title": "What’s included",
     "free": "Free",
     "premium": "Premium",
-    "trial": "{days} days free, then {price} once",
+    "trial": "{days} days free",
     "rows": [
-      { "label": "Expense and income entry", "free": true, "premium": true },
-      { "label": "Budget per category and alerts", "free": true, "premium": true },
-      { "label": "Overview and comparison with last year", "free": true, "premium": true },
-      { "label": "Rule-based automatic categorisation", "free": true, "premium": true },
-      { "label": "Backup and restore", "free": true, "premium": true },
-      { "label": "No ads, no bank connection", "free": true, "premium": true },
-      { "label": "CSV and PDF statement import", "free": false, "premium": true },
-      { "label": "Investments and net worth", "free": false, "premium": true },
-      { "label": "Loans, debts and early repayment", "free": false, "premium": true },
-      { "label": "Detailed analyses and 8 calculators", "free": false, "premium": true },
-      { "label": "Lyse, the assistant", "free": false, "premium": true }
-    ]
+      {
+        "label": "Expense and income entry",
+        "free": true,
+        "premium": true
+      },
+      {
+        "label": "Budget per category and alerts",
+        "free": true,
+        "premium": true
+      },
+      {
+        "label": "Overview and comparison with last year",
+        "free": true,
+        "premium": true
+      },
+      {
+        "label": "Rule-based automatic categorisation",
+        "free": true,
+        "premium": true
+      },
+      {
+        "label": "CSV and PDF statement import",
+        "free": true,
+        "premium": true
+      },
+      {
+        "label": "Backup and restore",
+        "free": true,
+        "premium": true
+      },
+      {
+        "label": "No ads, no bank connection",
+        "free": true,
+        "premium": true
+      },
+      {
+        "label": "Investments and net worth",
+        "free": false,
+        "premium": true
+      },
+      {
+        "label": "Loans, debts and early repayment",
+        "free": false,
+        "premium": true
+      },
+      {
+        "label": "Detailed analyses and 8 calculators",
+        "free": false,
+        "premium": true
+      }
+    ],
+    "lyseNote": "Lyse, the assistant, is offered separately with her own subscription."
   },
   "faq": {
     "title": "Frequently asked questions",
     "items": [
-      { "q": "Does Tresia connect to my bank?", "a": "No, never. Tresia never asks for any banking credentials. You enter your transactions in seconds or, with Premium, import the CSV statement exported from your bank." },
-      { "q": "Where is my data stored?", "a": "On your phone, and nowhere else. It only leaves the device when you make a backup, to the place you choose." },
-      { "q": "What if I change or lose my phone?", "a": "Since your data is only on your phone, back it up regularly (Google Drive, email or Documents folder). On the new device, simply restore that file. Tresia reminds you to back up on the home screen." },
-      { "q": "Is Tresia really free?", "a": "Yes. The app is free and ad-free. Optional Premium adds advanced tools for a one-time payment, after a {days}-day free trial." },
-      { "q": "Does Tresia work without an internet connection?", "a": "Yes. All your data is on the device: you can browse and log expenses offline." },
-      { "q": "Does Tresia replace a financial adviser?", "a": "No. Tresia helps you track and understand your spending, but does not provide investment, tax or legal advice. For those decisions, talk to a professional." },
-      { "q": "Who is Lyse?", "a": "Tresia’s assistant, included in Premium: ask a question about your spending and she answers from your own figures." },
-      { "q": "Does the demo use real data?", "a": "No. The online demo runs on an entirely fictional dataset, shared between visitors and reset every night." }
+      {
+        "q": "Does Tresia connect to my bank?",
+        "a": "No, never. Tresia never asks for any banking credentials. You enter your transactions in seconds or import, for free, the CSV statement exported from your bank."
+      },
+      {
+        "q": "Where is my data stored?",
+        "a": "On your phone. It only leaves the device when you make a backup, to the place you choose, or when you ask Lyse a question, with your consent."
+      },
+      {
+        "q": "What if I change or lose my phone?",
+        "a": "Since your data is only on your phone, back it up regularly (Google Drive, email or Documents folder). On the new device, simply restore that file. Tresia reminds you to back up on the home screen."
+      },
+      {
+        "q": "Is Tresia really free?",
+        "a": "Yes. The app is free and ad-free, statement import included. Optional Premium adds advanced tools as a subscription, with a {days}-day free trial. Its price will be announced at launch."
+      },
+      {
+        "q": "Does Tresia work without an internet connection?",
+        "a": "Yes. All your data is on the device: you can browse and log expenses offline."
+      },
+      {
+        "q": "Does Tresia replace a financial adviser?",
+        "a": "No. Tresia helps you track and understand your spending, but does not provide investment, tax or legal advice. For those decisions, talk to a professional."
+      },
+      {
+        "q": "Who is Lyse?",
+        "a": "Tresia’s assistant: ask a question about your spending and she answers from your own figures. She will be offered separately, with her own subscription, and only reads your data with your consent."
+      },
+      {
+        "q": "Does the demo use real data?",
+        "a": "No. The online demo runs on an entirely fictional dataset, shared between visitors and reset every night."
+      }
     ]
   },
   "final": {
     "title": "Take back control of your budget.",
-    "text": "Free, ad-free, no bank connection. Until the store release, the online demo is open.",
-    "demo": "Open the demo"
+    "text": "Free, ad-free, no bank connection."
   },
   "footer": {
     "tagline": "Personal budgeting, clear and private.",

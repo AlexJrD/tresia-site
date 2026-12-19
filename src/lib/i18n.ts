@@ -10,11 +10,9 @@ export function t(lang: Lang) {
   return lang === 'en' ? en : fr;
 }
 
-/** Remplace {days} et {price} dans un texte. */
-export function fill(text: string, lang: Lang) {
-  return text
-    .replaceAll('{days}', String(settings.trialDays))
-    .replaceAll('{price}', lang === 'en' ? settings.premiumPriceEn : settings.premiumPrice);
+/** Remplace {days} (jours d'essai offerts) dans un texte. */
+export function fill(text: string, _lang?: Lang) {
+  return text.replaceAll('{days}', String(settings.trialDays));
 }
 
 /** Pages secondaires : un identifiant, un slug par langue. */

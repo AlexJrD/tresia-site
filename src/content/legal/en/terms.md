@@ -6,11 +6,11 @@ updated: "19 December 2026"
 
 ## 1. Purpose
 
-These terms govern the use of the **Tresia** app, its online demo and the get.tresia.app website, published by <mark>[To complete: name or company name]</mark>. Using the app means you accept these terms.
+These terms govern the use of the **Tresia** app, its online demo and the get.tresia.app website, published by Alexandre Jourdan. Using the app means you accept these terms.
 
 ## 2. The service
 
-Tresia is a personal budgeting app: logging expenses and income, budgets per category, analyses and savings tracking. The free version has no ads. The optional Premium offer is governed by the [terms of sale](/en/terms-of-sale).
+Tresia is a personal budgeting app: logging and importing expenses and income, budgets per category, analyses and savings tracking. The free version has no ads. The optional Premium and Lyse subscriptions are governed by the [terms of sale](/en/terms-of-sale).
 
 ## 3. Access
 
@@ -42,4 +42,4 @@ The publisher may update the app and these terms. The update date is shown at th
 
 ## 10. Governing law
 
-French law. Contact: <mark>[To complete: email]</mark>.
+French law. Contact: [contact@tresia.app](mailto:contact@tresia.app).

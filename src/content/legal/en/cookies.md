@@ -6,7 +6,7 @@ updated: "19 December 2026"
 
 ## 1. What the website stores
 
-The get.tresia.app website **sets no analytics or advertising cookies**.
+The get.tresia.app website **sets no analytics or advertising cookies**. Traffic is measured by Cloudflare Web Analytics, without cookies.
 
 | Name | Set by | Purpose | Duration |
 |---|---|---|---|

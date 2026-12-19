@@ -6,7 +6,7 @@ updated: "19 décembre 2026"
 
 ## 1. Ce que le site dépose
 
-Le site get.tresia.app **ne dépose aucun cookie de mesure d’audience ni de publicité**.
+Le site get.tresia.app **ne dépose aucun cookie de mesure d’audience ni de publicité**. La fréquentation est mesurée par Cloudflare Web Analytics, sans cookie.
 
 | Nom | Émetteur | Finalité | Durée |
 |---|---|---|---|

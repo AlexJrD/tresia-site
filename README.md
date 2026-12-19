@@ -24,7 +24,18 @@ Les champs encore inconnus des pages légales sont surlignés en jaune (`<mark>[
 Tant que `appStoreUrl` / `playStoreUrl` sont vides, les boutons affichent « Bientôt sur… » et ne sont pas cliquables.
 Tant que `contactEmail` est vide, le pied de page affiche « Contact (adresse à venir) ».
 
-Les fichiers JSON et Markdown sont au format attendu par un CMS Git (Sveltia CMS / Decap CMS) : on pourra brancher une interface d'édition sans toucher au code des pages.
+## Éditer sans code : Sveltia CMS (`/admin/`)
+
+Interface d'édition sur https://get.tresia.app/admin/ (non indexée). Chaque enregistrement crée un commit sur `main`, et Cloudflare Pages redéploie le site.
+
+Connexion, la première fois :
+1. Ouvrir `/admin/` › **Sign In Using Access Token**.
+2. Suivre le lien vers GitHub : jeton *fine-grained* limité au dépôt `AlexJrD/tresia-site`, droits **Contents : Read and write** (et **Pull requests : Read and write** si on active la relecture avant publication). Durée : 90 jours conseillés.
+3. Coller le jeton : il reste dans le navigateur (stockage local), jamais dans le dépôt.
+
+« Sign In with GitHub » demande en plus un petit service d'authentification (Worker Cloudflare gratuit, *Sveltia CMS Additions* ou `sveltia-cms-auth`) : utile seulement si quelqu'un d'autre doit éditer.
+
+La configuration (`public/admin/config.yml`) est générée depuis la structure des JSON : après l'ajout d'un champ, lancer `python3 scripts/cms-config.py .`.
 
 ## Services tiers (optionnels)
 
@@ -34,9 +45,13 @@ Aucun script tiers n'est chargé tant que les variables ci-dessous ne sont pas d
 |---|---|
 | `PUBLIC_AXEPTIO_CLIENT_ID` | Identifiant du projet Axeptio : affiche le bandeau cookies et le lien « Gérer les cookies » en pied de page |
 | `PUBLIC_AXEPTIO_COOKIES_VERSION` | Nom de la configuration Axeptio (facultatif). Le site ajoute `-en` sur les pages anglaises : créer deux versions dans Axeptio, ex. `tresia` et `tresia-en` |
-| `PUBLIC_ACCESSIWAY_SRC` | Adresse du script AccessiWay reçu par e-mail à l'inscription du site |
+| `PUBLIC_ACCESSIWAY_SRC` | Adresse du script AccessiWay reçu par e-mail à l'inscription du site (offre payante, à partir de 490 €/an au 19/12/2026) |
 
 Si AccessiWay fournit un extrait de code plus complexe qu'une simple balise `<script src>`, le coller dans `src/components/ThirdParty.astro`.
+
+## Mesure d'audience
+
+Cloudflare Web Analytics (gratuit, sans cookie) : Workers & Pages › `tresia-site` › Metrics › Web Analytics › **Enable**. Cloudflare injecte le script au déploiement suivant ; rien à coder.
 
 ## Mise en ligne (Cloudflare Pages)
 

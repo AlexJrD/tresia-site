@@ -6,11 +6,11 @@ updated: "19 décembre 2026"
 
 ## 1. Objet
 
-Les présentes conditions encadrent l’utilisation de l’application **Tresia**, de sa démo en ligne et du site get.tresia.app, édités par <mark>[À compléter : nom ou raison sociale]</mark>. Utiliser l’application vaut acceptation de ces conditions.
+Les présentes conditions encadrent l’utilisation de l’application **Tresia**, de sa démo en ligne et du site get.tresia.app, édités par Alexandre Jourdan. Utiliser l’application vaut acceptation de ces conditions.
 
 ## 2. Le service
 
-Tresia est une application de suivi de budget personnel : saisie des dépenses et revenus, budgets par catégorie, analyses et suivi de l’épargne. La version gratuite est sans publicité. L’offre Premium, optionnelle, est régie par les [conditions générales de vente](/cgv).
+Tresia est une application de suivi de budget personnel : saisie et import des dépenses et revenus, budgets par catégorie, analyses et suivi de l’épargne. La version gratuite est sans publicité. Les abonnements optionnels Premium et Lyse sont régis par les [conditions générales de vente](/cgv).
 
 ## 3. Accès
 
@@ -42,4 +42,4 @@ L’éditeur peut faire évoluer l’application et ces conditions. La date de m
 
 ## 10. Droit applicable
 
-Droit français. Contact : <mark>[À compléter : e-mail]</mark>.
+Droit français. Contact : [contact@tresia.app](mailto:contact@tresia.app).

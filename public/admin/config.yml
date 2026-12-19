@@ -1,0 +1,440 @@
+# Sveltia CMS : interface d'édition de get.tresia.app, servie sur /admin/.
+# Généré depuis la structure des fichiers JSON (scripts/cms-config.py). Chaque enregistrement crée un commit sur main,
+# que Cloudflare Pages redéploie en une à deux minutes.
+backend:
+  name: github
+  repo: AlexJrD/tresia-site
+  branch: main
+  commit_messages:
+    create: "CMS : création de {{collection}} « {{slug}} »"
+    update: "CMS : mise à jour de {{collection}} « {{slug}} »"
+    delete: "CMS : suppression de {{collection}} « {{slug}} »"
+media_folder: public/captures
+public_folder: /captures
+site_url: https://get.tresia.app
+locale: fr
+collections:
+  - name: accueil
+    label: "Page d'accueil"
+    files:
+      - name: fr
+        label: "Accueil — français"
+        file: src/content/site/fr.json
+        format: json
+        fields:
+          - name: meta
+            label: "Référencement (titre et description)"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: "Titre", widget: string, required: false }
+              - { name: description, label: "Description", widget: text, required: false }
+          - name: preheader
+            label: "Pré-header (bandeau du haut)"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: enabled, label: "Afficher", widget: boolean, required: false }
+              - { name: text, label: "Texte", widget: string, required: false }
+              - { name: linkLabel, label: "Texte du lien", widget: string, required: false }
+              - { name: linkHref, label: "Lien (URL ou #ancre)", widget: string, required: false }
+          - name: nav
+            label: "Menu"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: features, label: "Fonctionnalités", widget: string, required: false }
+              - { name: steps, label: "3 étapes", widget: string, required: false }
+              - { name: premium, label: "Premium", widget: string, required: false }
+              - { name: faq, label: "FAQ", widget: string, required: false }
+              - { name: demo, label: "Démo", widget: string, required: false }
+              - { name: menu, label: "Menu mobile", widget: string, required: false }
+          - name: hero
+            label: "Héros (haut de page)"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: "Titre", widget: string, required: false }
+              - { name: title2, label: "Titre (2e ligne)", widget: string, required: false }
+              - { name: subtitle, label: "Sous-titre", widget: text, required: false }
+              - { name: demoLink, label: "Lien vers la démo", widget: string, required: false }
+          - name: stores
+            label: "Boutons des stores"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: soon, label: "Bientôt sur", widget: string, required: false }
+              - { name: available, label: "Disponible sur", widget: string, required: false }
+              - { name: appStore, label: "App Store", widget: string, required: false }
+              - { name: playStore, label: "Google Play", widget: string, required: false }
+          - name: pillars
+            label: "Promesses"
+            widget: list
+            collapsed: true
+            fields:
+              - { name: icon, label: "Icône", widget: string, required: false }
+              - { name: t, label: "Titre", widget: string, required: false }
+              - { name: d, label: "Texte", widget: string, required: false }
+          - name: features
+            label: "Fonctionnalités"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: kicker, label: "Surtitre", widget: string, required: false }
+              - { name: title, label: "Titre", widget: string, required: false }
+              - name: items
+                label: "Éléments"
+                widget: list
+                collapsed: true
+                fields:
+                  - { name: icon, label: "Icône", widget: string, required: false }
+                  - { name: t, label: "Titre", widget: string, required: false }
+                  - { name: d, label: "Texte", widget: string, required: false }
+          - name: steps
+            label: "3 étapes"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: kicker, label: "Surtitre", widget: string, required: false }
+              - { name: title, label: "Titre", widget: string, required: false }
+              - name: items
+                label: "Éléments"
+                widget: list
+                collapsed: true
+                fields:
+                  - { name: t, label: "Titre", widget: string, required: false }
+                  - { name: d, label: "Texte", widget: string, required: false }
+          - name: mobile
+            label: "Section téléphone"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: kicker, label: "Surtitre", widget: string, required: false }
+              - { name: title, label: "Titre", widget: string, required: false }
+              - { name: text, label: "Texte", widget: text, required: false }
+              - { name: items, label: "Éléments", widget: list, field: { name: item, label: "Élément", widget: string } }
+              - { name: lightLabel, label: "Légende clair", widget: string, required: false }
+              - { name: darkLabel, label: "Légende sombre", widget: string, required: false }
+          - name: lyse
+            label: "Lyse"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: kicker, label: "Surtitre", widget: string, required: false }
+              - { name: title, label: "Titre", widget: string, required: false }
+              - { name: title2, label: "Titre (2e ligne)", widget: string, required: false }
+              - { name: text, label: "Texte", widget: text, required: false }
+              - { name: items, label: "Éléments", widget: list, field: { name: item, label: "Élément", widget: string } }
+              - { name: note, label: "Note", widget: text, required: false }
+          - name: premium
+            label: "Premium"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: kicker, label: "Surtitre", widget: string, required: false }
+              - { name: title, label: "Titre", widget: string, required: false }
+              - { name: intro, label: "intro", widget: text, required: false }
+              - { name: items, label: "Éléments", widget: list, field: { name: item, label: "Élément", widget: string } }
+              - { name: badge, label: "Badge", widget: string, required: false }
+              - { name: priceLabel, label: "Libellé du prix", widget: string, required: false }
+              - { name: priceSuffix, label: "Sous le prix", widget: string, required: false }
+              - { name: trial, label: "Essai offert ({days} = nombre de jours)", widget: string, required: false }
+              - { name: note, label: "Note", widget: text, required: false }
+              - { name: price, label: "Prix", widget: string, required: false }
+          - name: compare
+            label: "Comparatif"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: kicker, label: "Surtitre", widget: string, required: false }
+              - { name: title, label: "Titre", widget: string, required: false }
+              - { name: free, label: "Gratuit", widget: string, required: false }
+              - { name: premium, label: "Premium", widget: string, required: false }
+              - { name: trial, label: "Essai offert ({days} = nombre de jours)", widget: string, required: false }
+              - name: rows
+                label: "Lignes"
+                widget: list
+                collapsed: true
+                fields:
+                  - { name: label, label: "Libellé", widget: string, required: false }
+                  - { name: free, label: "Gratuit", widget: boolean, required: false }
+                  - { name: premium, label: "Premium", widget: boolean, required: false }
+              - { name: lyseNote, label: "Note sous le tableau", widget: string, required: false }
+          - name: faq
+            label: "FAQ"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: "Titre", widget: string, required: false }
+              - name: items
+                label: "Éléments"
+                widget: list
+                collapsed: true
+                fields:
+                  - { name: q, label: "Question", widget: string, required: false }
+                  - { name: a, label: "Réponse ({days} = jours d’essai)", widget: text, required: false }
+          - name: final
+            label: "Appel final"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: "Titre", widget: string, required: false }
+              - { name: text, label: "Texte", widget: string, required: false }
+          - name: footer
+            label: "Pied de page"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: tagline, label: "Accroche", widget: string, required: false }
+              - { name: product, label: "Produit", widget: string, required: false }
+              - { name: about, label: "À propos", widget: string, required: false }
+              - { name: legal, label: "Informations légales", widget: string, required: false }
+              - { name: sitemap, label: "Plan du site", widget: string, required: false }
+              - { name: contact, label: "Contact", widget: string, required: false }
+              - { name: contactSoon, label: "Contact (sans e-mail)", widget: string, required: false }
+              - { name: manageCookies, label: "Gérer les cookies", widget: string, required: false }
+              - { name: rights, label: "Droits", widget: string, required: false }
+          - name: common
+            label: "Libellés communs"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: backToTop, label: "Retour en haut", widget: string, required: false }
+              - { name: close, label: "Fermer", widget: string, required: false }
+              - { name: language, label: "Langue", widget: string, required: false }
+              - { name: skip, label: "Aller au contenu", widget: string, required: false }
+              - { name: home, label: "Accueil", widget: string, required: false }
+              - { name: included, label: "Inclus", widget: string, required: false }
+              - { name: notIncluded, label: "Non inclus", widget: string, required: false }
+              - { name: updated, label: "Mis à jour", widget: string, required: false }
+              - { name: toComplete, label: "À compléter", widget: string, required: false }
+      - name: en
+        label: "Accueil — anglais"
+        file: src/content/site/en.json
+        format: json
+        fields:
+          - name: meta
+            label: "Référencement (titre et description)"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: "Titre", widget: string, required: false }
+              - { name: description, label: "Description", widget: text, required: false }
+          - name: preheader
+            label: "Pré-header (bandeau du haut)"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: enabled, label: "Afficher", widget: boolean, required: false }
+              - { name: text, label: "Texte", widget: string, required: false }
+              - { name: linkLabel, label: "Texte du lien", widget: string, required: false }
+              - { name: linkHref, label: "Lien (URL ou #ancre)", widget: string, required: false }
+          - name: nav
+            label: "Menu"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: features, label: "Fonctionnalités", widget: string, required: false }
+              - { name: steps, label: "3 étapes", widget: string, required: false }
+              - { name: premium, label: "Premium", widget: string, required: false }
+              - { name: faq, label: "FAQ", widget: string, required: false }
+              - { name: demo, label: "Démo", widget: string, required: false }
+              - { name: menu, label: "Menu mobile", widget: string, required: false }
+          - name: hero
+            label: "Héros (haut de page)"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: "Titre", widget: string, required: false }
+              - { name: title2, label: "Titre (2e ligne)", widget: string, required: false }
+              - { name: subtitle, label: "Sous-titre", widget: text, required: false }
+              - { name: demoLink, label: "Lien vers la démo", widget: string, required: false }
+          - name: stores
+            label: "Boutons des stores"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: soon, label: "Bientôt sur", widget: string, required: false }
+              - { name: available, label: "Disponible sur", widget: string, required: false }
+              - { name: appStore, label: "App Store", widget: string, required: false }
+              - { name: playStore, label: "Google Play", widget: string, required: false }
+          - name: pillars
+            label: "Promesses"
+            widget: list
+            collapsed: true
+            fields:
+              - { name: icon, label: "Icône", widget: string, required: false }
+              - { name: t, label: "Titre", widget: string, required: false }
+              - { name: d, label: "Texte", widget: string, required: false }
+          - name: features
+            label: "Fonctionnalités"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: kicker, label: "Surtitre", widget: string, required: false }
+              - { name: title, label: "Titre", widget: string, required: false }
+              - name: items
+                label: "Éléments"
+                widget: list
+                collapsed: true
+                fields:
+                  - { name: icon, label: "Icône", widget: string, required: false }
+                  - { name: t, label: "Titre", widget: string, required: false }
+                  - { name: d, label: "Texte", widget: string, required: false }
+          - name: steps
+            label: "3 étapes"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: kicker, label: "Surtitre", widget: string, required: false }
+              - { name: title, label: "Titre", widget: string, required: false }
+              - name: items
+                label: "Éléments"
+                widget: list
+                collapsed: true
+                fields:
+                  - { name: t, label: "Titre", widget: string, required: false }
+                  - { name: d, label: "Texte", widget: string, required: false }
+          - name: mobile
+            label: "Section téléphone"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: kicker, label: "Surtitre", widget: string, required: false }
+              - { name: title, label: "Titre", widget: string, required: false }
+              - { name: text, label: "Texte", widget: text, required: false }
+              - { name: items, label: "Éléments", widget: list, field: { name: item, label: "Élément", widget: string } }
+              - { name: lightLabel, label: "Légende clair", widget: string, required: false }
+              - { name: darkLabel, label: "Légende sombre", widget: string, required: false }
+          - name: lyse
+            label: "Lyse"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: kicker, label: "Surtitre", widget: string, required: false }
+              - { name: title, label: "Titre", widget: string, required: false }
+              - { name: title2, label: "Titre (2e ligne)", widget: string, required: false }
+              - { name: text, label: "Texte", widget: text, required: false }
+              - { name: items, label: "Éléments", widget: list, field: { name: item, label: "Élément", widget: string } }
+              - { name: note, label: "Note", widget: text, required: false }
+          - name: premium
+            label: "Premium"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: kicker, label: "Surtitre", widget: string, required: false }
+              - { name: title, label: "Titre", widget: string, required: false }
+              - { name: intro, label: "intro", widget: text, required: false }
+              - { name: items, label: "Éléments", widget: list, field: { name: item, label: "Élément", widget: string } }
+              - { name: badge, label: "Badge", widget: string, required: false }
+              - { name: priceLabel, label: "Libellé du prix", widget: string, required: false }
+              - { name: priceSuffix, label: "Sous le prix", widget: string, required: false }
+              - { name: trial, label: "Essai offert ({days} = nombre de jours)", widget: string, required: false }
+              - { name: note, label: "Note", widget: text, required: false }
+              - { name: price, label: "Prix", widget: string, required: false }
+          - name: compare
+            label: "Comparatif"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: kicker, label: "Surtitre", widget: string, required: false }
+              - { name: title, label: "Titre", widget: string, required: false }
+              - { name: free, label: "Gratuit", widget: string, required: false }
+              - { name: premium, label: "Premium", widget: string, required: false }
+              - { name: trial, label: "Essai offert ({days} = nombre de jours)", widget: string, required: false }
+              - name: rows
+                label: "Lignes"
+                widget: list
+                collapsed: true
+                fields:
+                  - { name: label, label: "Libellé", widget: string, required: false }
+                  - { name: free, label: "Gratuit", widget: boolean, required: false }
+                  - { name: premium, label: "Premium", widget: boolean, required: false }
+              - { name: lyseNote, label: "Note sous le tableau", widget: string, required: false }
+          - name: faq
+            label: "FAQ"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: "Titre", widget: string, required: false }
+              - name: items
+                label: "Éléments"
+                widget: list
+                collapsed: true
+                fields:
+                  - { name: q, label: "Question", widget: string, required: false }
+                  - { name: a, label: "Réponse ({days} = jours d’essai)", widget: text, required: false }
+          - name: final
+            label: "Appel final"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: "Titre", widget: string, required: false }
+              - { name: text, label: "Texte", widget: string, required: false }
+          - name: footer
+            label: "Pied de page"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: tagline, label: "Accroche", widget: string, required: false }
+              - { name: product, label: "Produit", widget: string, required: false }
+              - { name: about, label: "À propos", widget: string, required: false }
+              - { name: legal, label: "Informations légales", widget: string, required: false }
+              - { name: sitemap, label: "Plan du site", widget: string, required: false }
+              - { name: contact, label: "Contact", widget: string, required: false }
+              - { name: contactSoon, label: "Contact (sans e-mail)", widget: string, required: false }
+              - { name: manageCookies, label: "Gérer les cookies", widget: string, required: false }
+              - { name: rights, label: "Droits", widget: string, required: false }
+          - name: common
+            label: "Libellés communs"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: backToTop, label: "Retour en haut", widget: string, required: false }
+              - { name: close, label: "Fermer", widget: string, required: false }
+              - { name: language, label: "Langue", widget: string, required: false }
+              - { name: skip, label: "Aller au contenu", widget: string, required: false }
+              - { name: home, label: "Accueil", widget: string, required: false }
+              - { name: included, label: "Inclus", widget: string, required: false }
+              - { name: notIncluded, label: "Non inclus", widget: string, required: false }
+              - { name: updated, label: "Mis à jour", widget: string, required: false }
+              - { name: toComplete, label: "À compléter", widget: string, required: false }
+  - name: reglages
+    label: "Réglages"
+    files:
+      - name: settings
+        label: "Contact, stores, démo, essai"
+        file: src/content/settings.json
+        format: json
+        fields:
+          - { name: contactEmail, label: "E-mail de contact", widget: string, required: false }
+          - { name: demoUrl, label: "URL de la démo", widget: string, required: false }
+          - { name: appStoreUrl, label: "Lien App Store (vide = « Bientôt »)", widget: string, required: false }
+          - { name: playStoreUrl, label: "Lien Google Play (vide = « Bientôt »)", widget: string, required: false }
+          - { name: trialDays, label: "Jours d’essai offerts", widget: number, value_type: int }
+  - name: legal_fr
+    label: "Pages légales — français"
+    folder: src/content/legal/fr
+    extension: md
+    format: frontmatter
+    create: false
+    delete: false
+    identifier_field: title
+    fields:
+      - { name: title, label: "Titre", widget: string }
+      - { name: description, label: "Description", widget: string, required: false }
+      - { name: updated, label: "Mise à jour (texte)", widget: string }
+      - { name: body, label: "Contenu", widget: markdown }
+  - name: legal_en
+    label: "Pages légales — anglais"
+    folder: src/content/legal/en
+    extension: md
+    format: frontmatter
+    create: false
+    delete: false
+    identifier_field: title
+    fields:
+      - { name: title, label: "Titre", widget: string }
+      - { name: description, label: "Description", widget: string, required: false }
+      - { name: updated, label: "Mise à jour (texte)", widget: string }
+      - { name: body, label: "Contenu", widget: markdown }

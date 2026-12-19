@@ -8,16 +8,16 @@ updated: "19 décembre 2026"
 
 Le site **get.tresia.app** et l’application **Tresia** sont édités par :
 
-- **Nom ou raison sociale** : <mark>[À compléter : nom et prénom, ou nom de la société]</mark>
+- **Nom ou raison sociale** : Alexandre Jourdan
 - **Statut** : <mark>[À compléter : particulier, entrepreneur individuel (micro-entreprise) ou société (SAS, SASU…) avec son capital]</mark>
 - **Adresse** : <mark>[À compléter : adresse postale]</mark>
 - **SIREN / RCS** : <mark>[À compléter si entreprise : numéro SIREN et ville du RCS, ou mention « dispensé d’immatriculation »]</mark>
 - **TVA intracommunautaire** : <mark>[À compléter si applicable, sinon « TVA non applicable, art. 293 B du CGI »]</mark>
-- **E-mail** : <mark>[À compléter : adresse de contact]</mark>
+- **E-mail** : [contact@tresia.app](mailto:contact@tresia.app)
 
 ## 2. Directeur de la publication
 
-<mark>[À compléter : nom et prénom]</mark>, en qualité de <mark>[À compléter : éditeur / président]</mark>.
+Alexandre Jourdan, en qualité d’éditeur.
 
 ## 3. Hébergement
 

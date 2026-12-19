@@ -8,16 +8,16 @@ updated: "19 December 2026"
 
 The **get.tresia.app** website and the **Tresia** app are published by:
 
-- **Name or company name**: <mark>[To complete: full name, or company name]</mark>
+- **Name or company name**: Alexandre Jourdan
 - **Legal status**: <mark>[To complete: private individual, sole trader (micro-entreprise) or company (SAS, SASU…) with share capital]</mark>
 - **Address**: <mark>[To complete: postal address]</mark>
 - **SIREN / RCS**: <mark>[To complete if a business: SIREN number and RCS city]</mark>
 - **VAT number**: <mark>[To complete if applicable, otherwise “VAT not applicable, art. 293 B CGI”]</mark>
-- **Email**: <mark>[To complete: contact address]</mark>
+- **Email**: [contact@tresia.app](mailto:contact@tresia.app)
 
 ## 2. Publication director
 
-<mark>[To complete: full name]</mark>, as <mark>[To complete: publisher / president]</mark>.
+Alexandre Jourdan, as publisher.
 
 ## 3. Hosting
 
